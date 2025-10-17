@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Video IA - De la Idea a la Película</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a; /* Fondo principal oscuro */
+        }
+        .slide {
+            display: none; /* Oculta todas las diapositivas por defecto */
+        }
+        .slide.active {
+            display: block; /* Muestra solo la diapositiva activa */
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: -webkit-linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #3b82f6, #6366f1);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: background-color 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .fade-in {
+            animation: fadeInAnimation 0.8s ease-in-out forwards;
+        }
+        @keyframes fadeInAnimation {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+        <div class="w-full max-w-4xl mx-auto">
+            <!-- Contenedor Principal del Taller -->
+            <main id="workshop-container" class="glass-effect rounded-2xl shadow-2xl overflow-hidden">
+                <!-- Slide 1: Bienvenida -->
+                <section id="slide-1" class="slide active fade-in p-8 md:p-12 text-center">
+                    <div class="flex justify-center mb-6">
+                        <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 4V6C7 7.10457 7.89543 8 9 8H15C16.1046 8 17 7.10457 17 6V4" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4 10H20" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4 10L6 20H18L20 10" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="grad1" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#3b82f6"/>
+                                    <stop offset="1" stop-color="#ec4899"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-black mb-4 leading-tight">
+                        De la <span class="gradient-text">Idea</span> a la <span class="gradient-text">Película</span>
+                    </h1>
+                    <p class="text-lg text-gray-300 mb-6 max-w-2xl mx-auto">
+                        Primero, dinos tu nombre para preparar tu diploma de Director de Cine IA.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <input type="text" id="studentNameInput" placeholder="Escribe tu nombre aquí..." class="bg-gray-800 border-2 border-gray-700 text-white text-center rounded-full py-3 px-6 w-full sm:w-auto focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <button onclick="startWorkshop()" class="btn-primary font-bold text-white py-3 px-8 rounded-full text-lg shadow-lg w-full sm:w-auto">
+                            ¡Empezar!
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Slide 2: ¿Qué es esta Magia? -->
+                <section id="slide-2" class="slide fade-in p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-6 text-center gradient-text">¿Cómo funciona esta magia?</h2>
+                    <div class="grid md:grid-cols-2 gap-8 text-center">
+                        <div class="glass-effect p-6 rounded-xl">
+                            <h3 class="text-xl font-bold mb-2">VEO: El Cerebro Artista 🧠</h3>
+                            <p class="text-gray-300">
+                                Imagina un director de cine que ha visto millones de videos. Sabe cómo se mueve el agua, cómo vuela un pájaro y cómo luce Bogotá en un día lluvioso. Ese es <strong>Veo</strong>.
+                            </p>
+                        </div>
+                        <div class="glass-effect p-6 rounded-xl">
+                            <h3 class="text-xl font-bold mb-2">Veo Studio: Tu Estudio de Cine 🎬</h3>
+                            <p class="text-gray-300">
+                                Es la herramienta, la silla del director. Aquí es donde le das las instrucciones al "Cerebro Artista" para que cree la película que tienes en mente.
+                            </p>
+                        </div>
+                    </div>
+                    <p class="mt-8 text-center text-gray-400">En resumen: Tú escribes la idea en <strong>Veo Studio</strong>, y el cerebro <strong>Veo</strong> la convierte en video.</p>
+                </section>
+
+                <!-- Slide 3: El Primer Paso -->
+                <section id="slide-3" class="slide fade-in p-8 md:p-12">
+                     <h2 class="text-3xl font-bold mb-6 text-center gradient-text">El Primer Paso: Entrar al AI Studio</h2>
+                     <p class="text-center text-gray-300 mb-6">La herramienta ahora vive dentro de la plataforma principal de Google para IA. El acceso es más directo.</p>
+                     <div class="grid md:grid-cols-2 gap-6 items-center">
+                         <div class="space-y-4">
+                             <div class="flex items-start space-x-4">
+                                <div class="bg-blue-500 text-white rounded-full h-8 w-8 flex-shrink-0 flex items-center justify-center font-bold mt-1">1</div>
+                                <p>Ve a la página: <a href="https://aistudio.google.com" target="_blank" class="text-blue-400 font-bold underline">aistudio.google.com</a> y entra con tu cuenta de Google.</p>
+                             </div>
+                             <div class="flex items-start space-x-4">
+                                 <div class="bg-blue-500 text-white rounded-full h-8 w-8 flex-shrink-0 flex items-center justify-center font-bold mt-1">2</div>
+                                 <p>En la página principal, busca la tarjeta que dice <strong class="text-blue-400">"Veo 3.1"</strong> o similar y haz clic. ¡Así de fácil!</p>
+                             </div>
+                         </div>
+                         <img src="https://i.imgur.com/zJEvePw.png" alt="[Imagen de la pantalla de inicio de Google AI Studio]" class="rounded-lg shadow-lg border-2 border-gray-700">
+                     </div>
+                     <p class="mt-6 text-center text-yellow-400 bg-yellow-900/50 p-3 rounded-lg">
+                        💡 <span class="font-bold">Nota:</span> Si es tu primera vez, es posible que te pida unirte a una lista de espera. ¡No te preocupes, el proceso es el mismo!
+                     </p>
+                </section>
+
+                <!-- Slide 4: Conociendo el Estudio -->
+                <section id="slide-4" class="slide fade-in p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-6 text-center gradient-text">Un Vistazo al Nuevo Veo Studio</h2>
+                    <p class="text-center text-gray-300 mb-8">La nueva interfaz es limpia y enfocada. ¡Vamos a conocerla!</p>
+                    <div class="border-2 border-dashed border-gray-600 rounded-xl p-4 relative">
+                        <img src="https://i.imgur.com/J3U7soh.png" alt="[Imagen de la interfaz de Veo Studio]" class="rounded-lg">
+                        
+                        <!-- Anotación 1: Prompt -->
+                        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 w-3/4">
+                            <div class="w-full h-1 bg-white mb-1 rounded-full"></div>
+                           <div class="bg-white text-black p-2 rounded-lg shadow-lg text-sm font-bold text-center">1. La Caja de Ideas (Prompt) aquí abajo</div>
+                        </div>
+
+                        <!-- Anotación 2: Botón Generate -->
+                         <div class="absolute bottom-12 right-6">
+                           <div class="bg-white text-black p-2 rounded-lg shadow-lg text-sm font-bold">2. Enviar</div>
+                           <div class="w-6 h-1 bg-white mt-1 rounded ml-auto"></div>
+                        </div>
+
+                        <!-- Anotación 3: Galería -->
+                         <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                           <div class="bg-white text-black p-2 rounded-lg shadow-lg text-sm font-bold">3. Aquí aparecerá tu video</div>
+                        </div>
+
+                        <!-- Anotación 4: Asistente -->
+                        <div class="absolute top-1/3 left-4">
+                            <div class="bg-white text-black p-2 rounded-lg shadow-lg text-sm font-bold">4. Asistente (Sugerencias)</div>
+                            <div class="w-20 h-1 bg-white mt-1 rounded"></div>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-sm text-center text-gray-400">Escribe tu idea en la caja de abajo (1), presiona el botón de enviar (2) y tu video aparecerá en el centro (3). ¡Incluso tienes un asistente (4) con sugerencias!</p>
+                </section>
+                
+                <!-- Slide 5: El Método SAEL -->
+                <section id="slide-5" class="slide fade-in p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-2 text-center gradient-text">El Secreto del Director: El Método SAEL</h2>
+                    <p class="text-center text-gray-300 mb-8">Para que la IA te entienda, debes ser un buen descriptor. ¡Usa el método <strong>SAEL</strong>!</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="glass-effect p-4 rounded-xl">
+                            <h3 class="text-2xl font-bold text-blue-400">S <span class="text-xl text-white">ujeto</span></h3>
+                            <p class="text-sm">¿Quién o qué? Sé específico.</p>
+                            <p class="mt-2 text-xs text-red-400">❌ Mal: "un carro"</p>
+                            <p class="text-xs text-green-400">✅ Bien: "un taxi amarillo de Bogotá"</p>
+                        </div>
+                        <div class="glass-effect p-4 rounded-xl">
+                            <h3 class="text-2xl font-bold text-purple-400">A <span class="text-xl text-white">cción</span></h3>
+                            <p class="text-sm">¿Qué hace? Dale un verbo.</p>
+                            <p class="mt-2 text-xs text-red-400">❌ Mal: "en la calle"</p>
+                            <p class="text-xs text-green-400">✅ Bien: "subiendo por la Calera"</p>
+                        </div>
+                        <div class="glass-effect p-4 rounded-xl">
+                            <h3 class="text-2xl font-bold text-pink-400">E <span class="text-xl text-white">ntorno</span></h3>
+                            <p class="text-sm">¿Dónde está? Describe el fondo.</p>
+                            <p class="mt-2 text-xs text-red-400">❌ Mal: "en la ciudad"</p>
+                            <p class="text-xs text-green-400">✅ Bien: "un día nublado, con la ciudad de fondo"</p>
+                        </div>
+                         <div class="glass-effect p-4 rounded-xl">
+                            <h3 class="text-2xl font-bold text-indigo-400">L <span class="text-xl text-white">uz/Estilo</span></h3>
+                            <p class="text-sm">¿Cómo se ve? Dale un look.</p>
+                            <p class="mt-2 text-xs text-red-400">❌ Mal: "un video"</p>
+                            <p class="text-xs text-green-400">✅ Bien: "toma cinematográfica, video 4k"</p>
+                        </div>
+                    </div>
+                </section>
+
+                 <!-- Slide 6: ¡Práctica en Bogotá! -->
+                <section id="slide-6" class="slide fade-in p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-6 text-center gradient-text">Ejemplo #1: Práctica en Bogotá</h2>
+                    <p class="text-center text-gray-300 mb-8">Vamos a construir una descripción (prompt) paso a paso usando SAEL:</p>
+                    <div class="space-y-4">
+                        <p class="glass-effect p-4 rounded-lg"><strong class="text-blue-400 text-lg">S:</strong> Un colibrí</p>
+                        <p class="glass-effect p-4 rounded-lg"><strong class="text-blue-400 text-lg">S</strong> + <strong class="text-purple-400 text-lg">A:</strong> Un colibrí <span class="text-purple-400">bebiendo néctar de una flor</span></p>
+                        <p class="glass-effect p-4 rounded-lg"><strong class="text-blue-400 text-lg">S</strong> + <strong class="text-purple-400 text-lg">A</strong> + <strong class="text-pink-400 text-lg">E:</strong> Un colibrí bebiendo néctar de una flor <span class="text-pink-400">en el Jardín Botánico de Bogotá</span></p>
+                        <p class="bg-gradient-to-r from-blue-500 to-pink-500 p-4 rounded-lg font-bold shadow-lg"><strong class="text-lg">SAEL:</strong> Un colibrí bebiendo néctar de una flor en el Jardín Botánico de Bogotá, <span class="text-indigo-200">video en cámara lenta, colores vibrantes, muy detallado.</span></p>
+                    </div>
+                </section>
+                
+                <!-- NEW Slide 7: Ejemplo Avanzado 1 -->
+                <section id="slide-7" class="slide fade-in p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-6 text-center gradient-text">Ejemplo #2: El Toque Cinematográfico 🎥</h2>
+                    <p class="text-center text-gray-300 mb-8">Sube el nivel usando términos de cámara. ¡No tienes que ser un experto! Palabras como "toma cenital", "cámara lenta" o "traveling" hacen maravillas.</p>
+                    <div class="glass-effect rounded-xl p-6">
+                        <h3 class="font-bold text-lg mb-2">Prompt Detallado:</h3>
+                        <p class="bg-gray-900 p-4 rounded-lg font-mono text-sm">
+                            <strong class="text-blue-400">Toma cenital</strong> de las manos de un chef experto moldeando masa para una arepa de huevo. La <strong class="text-pink-400">cámara gira lentamente</strong> mostrando los ingredientes frescos en una cocina rústica y cálida. Vapor sube de la cocción, <strong class="text-indigo-400">cinematográfico, 8K.</strong>
+                        </p>
+                    </div>
+                </section>
+                
+                <!-- NEW Slide 8: Ejemplo Avanzado 2 -->
+                <section id="slide-8" class="slide fade-in p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-6 text-center gradient-text">Ejemplo #3: Fusión de Estilos 🎨</h2>
+                    <p class="text-center text-gray-300 mb-8">Combina lo real con lo imposible. Describe un lugar colombiano y mézclalo con un estilo de película, un artista o un concepto fantástico.</p>
+                     <div class="glass-effect rounded-xl p-6">
+                        <h3 class="font-bold text-lg mb-2">Prompt Detallado:</h3>
+                        <p class="bg-gray-900 p-4 rounded-lg font-mono text-sm">
+                            El río de los siete colores, Caño Cristales, pero <strong class="text-indigo-400">al estilo de la película Avatar</strong>. El agua fluye y las plantas acuáticas <strong class="text-purple-400">brillan con luz bioluminiscente</strong> en una selva mágica al anochecer. Partículas de luz flotan en el aire, <strong class="text-indigo-400">paneo aéreo lento, hiperrealista.</strong>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- NEW Slide 9: Ejemplo Avanzado 3 -->
+                <section id="slide-9" class="slide fade-in p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-6 text-center gradient-text">Ejemplo #4: Creando una Narrativa 📖</h2>
+                    <p class="text-center text-gray-300 mb-8">Tu prompt puede contar una pequeña historia o evocar una emoción. Describe no solo lo que se ve, sino lo que se siente.</p>
+                     <div class="glass-effect rounded-xl p-6">
+                        <h3 class="font-bold text-lg mb-2">Prompt Detallado:</h3>
+                        <p class="bg-gray-900 p-4 rounded-lg font-mono text-sm">
+                           Un silletero anciano, con <strong class="text-blue-400">rostro amable y arrugado</strong>, coloca con delicadeza la última flor en una silleta gigante, con una <strong class="text-purple-400">mirada de orgullo y nostalgia</strong>. Dentro de su taller en Santa Elena, Antioquia, al amanecer. Luz suave entra por la ventana, partículas de polvo flotan, la cámara hace un <strong class="text-indigo-400">zoom out lento, toma emotiva.</strong>
+                        </p>
+                    </div>
+                </section>
+                
+                 <!-- Slide 10: ¡Tu Turno! -->
+                <section id="slide-10" class="slide fade-in p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-4 text-center gradient-text">¡Ahora es Tu Turno!</h2>
+                    <p class="text-center text-gray-300 mb-8">Usa el método SAEL y tu imaginación. ¿Qué película quieres crear? Aquí tienes algunas ideas para empezar:</p>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="glass-effect p-4 rounded-lg">Un chigüiro con gafas de sol, navegando en una canoa por el río Amazonas, estilo película de Pixar.</div>
+                        <div class="glass-effect p-4 rounded-lg">Una arepa voladora como un OVNI sobre la Torre Colpatria de noche, video granulado de cámara de seguridad.</div>
+                        <div class="glass-effect p-4 rounded-lg">Un dron vuela a través de las calles coloridas de Guatapé, toma aérea, día soleado.</div>
+                        <div class="glass-effect p-4 rounded-lg">Timelapse del atardecer visto desde Monserrate, las luces de Bogotá se encienden, video 8K.</div>
+                    </div>
+                     <p class="mt-8 text-center text-gray-400">Recuerda usar palabras de movimiento: <strong>volando, corriendo, paneo, zoom, acercándose.</strong></p>
+                </section>
+                
+                 <!-- Slide 11: Cierre -->
+                <section id="slide-11" class="slide fade-in p-8 md:p-12 text-center">
+                    <h2 class="text-4xl font-black mb-4 gradient-text">¡Felicitaciones, Director!</h2>
+                    <p class="text-lg text-gray-300 mb-6">Has completado el taller y ahora tienes el poder de convertir tus ideas en videos. La única limitación es tu imaginación.</p>
+                     <div class="glass-effect p-6 rounded-xl mb-8">
+                        <h3 class="font-bold text-xl mb-2">Resumen Rápido:</h3>
+                        <ul class="text-left list-disc list-inside text-gray-300">
+                            <li>La herramienta se llama <strong>Veo Studio</strong>, el cerebro es <strong>Veo</strong>.</li>
+                            <li>Entra desde <strong>aistudio.google.com</strong>.</li>
+                            <li>Usa siempre el método <strong>SAEL</strong> y no temas añadir detalles de cámara, estilo y emoción.</li>
+                            <li>¡Experimenta, diviértete y crea de forma responsable!</li>
+                        </ul>
+                    </div>
+                    <button onclick="nextSlide()" class="btn-primary font-bold text-white py-3 px-8 rounded-full text-lg shadow-lg">
+                        Ver mi Diploma
+                    </button>
+                </section>
+
+                <!-- NEW Slide 12: Diploma -->
+                <section id="slide-12" class="slide fade-in p-8 md:p-12 text-center">
+                    <div class="border-4 border-yellow-400 p-8 rounded-lg bg-gray-900 relative">
+                        <h2 class="text-2xl font-bold text-yellow-300">CERTIFICADO DE FINALIZACIÓN</h2>
+                        <p class="text-lg mt-4">Otorgado a:</p>
+                        <h1 id="diploma-name" class="text-4xl md:text-5xl font-black my-4 leading-tight gradient-text">
+                            [Nombre del Estudiante]
+                        </h1>
+                        <p class="text-lg">Por haber completado exitosamente el taller "De la Idea a la Película", demostrando creatividad y habilidad en la generación de video con Inteligencia Artificial.</p>
+                        <p class="mt-6 text-sm">Bogotá, Colombia - 2025</p>
+                         <div class="absolute top-4 right-4 text-yellow-400">
+                            <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1.5a.75.75 0 01.75.75V3a.75.75 0 01-1.5 0V2.25A.75.75 0 0110 1.5zM3.5 6.342a.75.75 0 010-1.06l1.06-1.06a.75.75 0 111.06 1.06L4.56 6.342a.75.75 0 01-1.06 0zm11.94 0a.75.75 0 01-1.06 0l-1.06-1.06a.75.75 0 111.06-1.06l1.06 1.06a.75.75 0 010 1.06zM10 18a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 0110 18zM3.5 13.658a.75.75 0 010 1.06l-1.06 1.06a.75.75 0 01-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm11.94 0a.75.75 0 011.06 0l1.06 1.06a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zM2.25 10a.75.75 0 01.75-.75h1.5a.75.75 0 010 1.5h-1.5a.75.75 0 01-.75-.75zm13.5 0a.75.75 0 01.75-.75h1.5a.75.75 0 010 1.5h-1.5a.75.75 0 01-.75-.75zM10 4.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11z"/></svg>
+                        </div>
+                    </div>
+                     <button onclick="restartWorkshop()" class="mt-8 btn-primary font-bold text-white py-3 px-8 rounded-full text-lg shadow-lg">
+                        Hacer Otro Taller
+                    </button>
+                </section>
+
+            </main>
+            
+            <!-- Barra de Navegación y Progreso -->
+            <footer id="navigation" class="mt-4 p-4 glass-effect rounded-2xl hidden">
+                <div class="flex items-center justify-between">
+                    <button id="prevBtn" onclick="prevSlide()" class="btn-secondary font-bold py-2 px-6 rounded-full disabled:opacity-50" disabled>Anterior</button>
+                    
+                    <!-- Barra de Progreso -->
+                    <div class="w-full mx-4">
+                        <div class="bg-gray-700 rounded-full h-2.5">
+                            <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-purple-500 h-2.5 rounded-full" style="width: 12.5%"></div>
+                        </div>
+                    </div>
+
+                    <button id="nextBtn" onclick="nextSlide()" class="btn-primary font-bold text-white py-2 px-6 rounded-full">Siguiente</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 12; // Aumentado de 11 a 12
+        let studentName = ''; // Para guardar el nombre del estudiante
+
+        function startWorkshop() {
+            const nameInput = document.getElementById('studentNameInput');
+            if (nameInput.value.trim() === '') {
+                nameInput.classList.add('border-red-500'); // Añade un borde rojo si está vacío
+                nameInput.placeholder = "¡Por favor, escribe tu nombre!";
+                return;
+            }
+            nameInput.classList.remove('border-red-500');
+            studentName = nameInput.value.trim();
+            nextSlide();
+        }
+
+        function generateDiploma() {
+            const diplomaNameElement = document.getElementById('diploma-name');
+            if (diplomaNameElement) {
+                diplomaNameElement.textContent = studentName || 'Director Anónimo';
+            }
+        }
+
+        function showSlide(slideNumber) {
+            // Ocultar todas las diapositivas
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Mostrar la diapositiva correcta
+            const newSlide = document.getElementById(`slide-${slideNumber}`);
+            if(newSlide) {
+                newSlide.classList.add('active');
+            }
+            
+            updateNavigation();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                 if (currentSlide === totalSlides) {
+                    generateDiploma();
+                }
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+        
+        function restartWorkshop() {
+            currentSlide = 1;
+            studentName = '';
+            const nameInput = document.getElementById('studentNameInput');
+            if (nameInput) {
+                nameInput.value = '';
+                nameInput.placeholder = "Escribe tu nombre aquí...";
+            }
+            showSlide(currentSlide);
+        }
+
+        function updateNavigation() {
+            const prevButton = document.getElementById('prevBtn');
+            const nextButton = document.getElementById('nextBtn');
+            const progressBar = document.getElementById('progressBar');
+            const navigationBar = document.getElementById('navigation');
+            
+            // Mostrar la barra de navegación después de la primera diapositiva
+            if (currentSlide > 1 && currentSlide < totalSlides - 1) {
+                navigationBar.style.display = 'block';
+            } else {
+                navigationBar.style.display = 'none';
+            }
+            
+            // Actualizar botones
+            prevButton.disabled = currentSlide === 1;
+            nextButton.style.display = currentSlide === totalSlides ? 'none' : 'inline-block';
+
+            // Actualizar barra de progreso
+            const progressPercentage = ((currentSlide -1) / (totalSlides-1)) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+        }
+
+        // Inicializar el taller
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlide(currentSlide);
+        });
+
+    </script>
+</body>
+</html>
+
